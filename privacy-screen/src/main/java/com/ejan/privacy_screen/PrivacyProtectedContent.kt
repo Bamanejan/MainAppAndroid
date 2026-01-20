@@ -8,10 +8,9 @@ fun PrivacyProtectedContent(
     enabled: Boolean,
     content: @Composable () -> Unit
 ) {
-    Box {
+    if (enabled) {
+        SecurityOverlay()
+    } else {
         content()
-        if (enabled) {
-            SecurityOverlay()
-        }
     }
 }
