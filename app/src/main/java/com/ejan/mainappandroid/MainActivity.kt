@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -20,25 +21,55 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import com.ejan.mainappandroid.ui.theme.MainAppAndroidTheme
+import com.ejan.privacy_screen.PrivacyController
 import com.ejan.privacy_screen.PrivacyManager
 import com.ejan.privacy_screen.PrivacyProtectedContent
 
 class MainActivity : ComponentActivity() {
+
+    private val privacyController = PrivacyController()
+    private var isInBackground = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onPause(owner: LifecycleOwner) {
+                isInBackground = true
+            }
+
+            override fun onResume(owner: LifecycleOwner) {
+                isInBackground = false
+            }
+        })
+
         lifecycle.addObserver(PrivacyManager.bind(this))
 
         setContent {
             MainAppAndroidTheme {
-                PrivacyProtectedContent(enabled = true) {
-                    // Main Layout with Gradient
+                PrivacyProtectedContent(
+                    isBlocked = privacyController.blocked.value,
+                    onDismiss = { privacyController.dismissOverlay() }
+                ) {
                     MainScreen()
                 }
             }
         }
     }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+
+        if (!hasFocus && !isInBackground) {
+            // Likely screenshot UI
+            privacyController.showOverlay()
+        }
+    }
 }
+
 
 @Composable
 fun MainScreen() {
@@ -85,3 +116,6 @@ fun Greeting(message: String, modifier: Modifier = Modifier) {
         modifier = modifier
     )
 }
+
+
+

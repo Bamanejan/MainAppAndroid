@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun SecurityOverlay(
     message: String = "Screenshot disabled for security reasons",
-    onDismiss: () -> Unit = {} // Lambda for the close action
+    onDismiss: () -> Unit
 ) {
     val redGradient = Brush.verticalGradient(
         colors = listOf(
