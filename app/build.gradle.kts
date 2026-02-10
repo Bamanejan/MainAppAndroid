@@ -65,5 +65,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    implementation(project(":privacy-screen"))
+    // use git pack to publish android libraries
+
+    //local libraray
+    implementation(project(":privacy_screen"))
+
+    // published module
+    // implementation("com.github.sathya-Baman:privacy_screen:1.0.0")
 }

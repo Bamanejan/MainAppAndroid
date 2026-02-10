@@ -20,5 +20,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "MainAppAndroid"
+
 include(":app")
-include(":privacy-screen")
+include(":privacy_screen")
+
+project(":privacy_screen").projectDir =
+    file("modules/privacy_screen")

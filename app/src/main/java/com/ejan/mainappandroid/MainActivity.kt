@@ -1,5 +1,6 @@
 package com.ejan.mainappandroid
 
+import PrivacyController
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -24,8 +25,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.ejan.mainappandroid.ui.theme.MainAppAndroidTheme
-import com.ejan.privacy_screen.PrivacyController
-import com.ejan.privacy_screen.PrivacyManager
 import com.ejan.privacy_screen.PrivacyProtectedContent
 
 class MainActivity : ComponentActivity() {

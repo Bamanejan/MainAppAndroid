@@ -1,0 +1,4 @@
+[submodule "modules/privacy_screen"]
+	path = modules/privacy_screen
+	url = git@github.com:Bamanejan/internal-privacy-module.git
+	branch = main
